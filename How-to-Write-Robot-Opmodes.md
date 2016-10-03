@@ -11,30 +11,29 @@ Steps to create an autonomous:
 7. Before the class definition, register your autonomous with `@Autonomous(name = "Sample Autonomous", group = OpModeGroups.TESTING)`
 
 Sample Autonomous: 
-`
 
-@Autonomous(name = "Sample Autonomous", group = OpModeGroups.TESTING)  
-public class RedVortexCBV extends LinearOpMode {
+    @Autonomous(name = "Sample Autonomous", group = OpModeGroups.TESTING)  
+    public class RedVortexCBV extends LinearOpMode {
 
-    private EncoderDrive drive;
+        private EncoderDrive drive;
 
-    @Override
-    public void runOpMode() throws InterruptedException {
-        initialize();
-        waitForStart();
+        @Override
+        public void runOpMode() throws InterruptedException {
+            initialize();
+            waitForStart();
 
-        drive.moveFreely(0.7, 0.7);
-        drive.moveInches(Direction.FORWARD, 5, 0.7);
-        drive.sleep(5000);
+            drive.moveFreely(0.7, 0.7);
+            drive.moveInches(Direction.FORWARD, 5, 0.7);
+            drive.sleep(5000);
 
-        telemetry.addData("TeleOp", "Finished Autonomous");
+            telemetry.addData("TeleOp", "Finished Autonomous");
+        }
+
+        public void initialize() {
+            drive = new EncoderDrive(hardwareMap, this, new RobotParameters.Builder().driveGearRatio(2).encodersEnabled(true).build());
+            telemetry.addData("init", "Initialized");
+        }
     }
-
-    public void initialize() {
-        drive = new EncoderDrive(hardwareMap, this, new RobotParameters.Builder().driveGearRatio(2).encodersEnabled(true).build());
-        telemetry.addData("init", "Initialized");
-    }
-}`
 
 # Tele-Op
 It is only necessary to have one Tele-Op class. The controls should be designed to fit the desires of the designated driver, because ultimately he or she will be driving the robot in a match.
@@ -116,3 +115,6 @@ The bumpers are two buttons on top of the controller next to the triggers that e
 ### Start and Back
 The start and back buttons are located in the center of the gamepad, and return boolean values.
 `gamepad1.start`, `gamepad1.back`
+
+## Imports
+In the Main-Repository, there will always be some code already imported into each class when it's created. When you use another class, you will need to import it. Our code follows the pattern `org.pattonvillerobotics.commoncode`. You can press alt-enter to import it. Or, to automatically import classes, go to **Android Studio** > **Preferences** > **Editor** > **General** > **Auto Import** > Check all checkboxes. Once you do this, you won't have to write import statements.
