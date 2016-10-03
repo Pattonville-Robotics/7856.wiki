@@ -82,3 +82,37 @@ Sample Tele-Op:
             }
 
         }
+
+# General Information
+
+## Telemetry
+In many situations it is useful to print to a console in order to get feedback while the code is running. With telemetry, we can log information to the phone app. The line `telemetry.addData("Put your tag here", "Write your message here")` will print a message to the phone whenever it is called in an OpMode.
+
+## Gamepad
+The gamepad is used to control the robot, and has a variety of buttons, joysticks, and triggers. Here is a list of all the controls on the gamepad and how they are represented in code.
+
+### Joysticks
+Joysticks return a value between -1 and 1, and can be used with the x and y axes.  
+`gamepad1.left_stick_y`, `gamepad1.right_stick_y`, `gamepad1.left_stick_x`, `gamepad1.right_stick_x`
+Joysticks can also be pressed down like a button, returning a boolean value.
+`gamepad1.left_stick_button`, `gamepad1.right_stick_button`
+
+### D-Pad
+There are four D-Pad parts, and each counts as a button, which return a boolean value.
+`gamepad1.dpad_up`, `gamepad1.dpad_down`, `gamepad1.dpad_left`, `gamepad1.dpad_right`
+
+### Triggers
+The triggers are two controls on the top of the controller that each return a value between 0 and 1.
+`gamepad1.left_trigger`, `gamepad1.right_trigger`
+
+### Buttons
+The buttons are the four colored buttons labeled A, B, X, and Y. They each return a boolean value.
+`gamepad1.a`, `gamepad1.b`, `gamepad1.x`, `gamepad1.y`
+
+### Bumpers
+The bumpers are two buttons on top of the controller next to the triggers that each return a boolean value.
+`gamepad1.left_bumper`, `gamepad1.right_bumper`
+
+### Start and Back
+The start and back buttons are located in the center of the gamepad, and return boolean values.
+`gamepad1.start`, `gamepad1.back`
