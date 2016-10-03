@@ -8,12 +8,12 @@ Steps to create an autonomous:
 4. Inside the `runOpMode` method, call `initialize()` and `waitForStart()`. You may notice that `initialize()` is not yet defined. We'll fix that in a minute.  
 5. Below those calls, write the processes you want the autonomous to do  
 6. At the bottom of your class, create a method called `initialize()` that instantiates all the fields you declared at the top of the class.  
-7. Before the class definition, register your autonomous with `@Autonomous(name = "TestOpMode", group = "Test")`
+7. Before the class definition, register your autonomous with `@Autonomous(name = "Sample Autonomous", group = OpModeGroups.TESTING)`
 
 Sample Autonomous: 
 `
 
-@Autonomous(name = "TestOpMode", group = "Test")  
+@Autonomous(name = "Sample Autonomous", group = OpModeGroups.TESTING)  
 public class RedVortexCBV extends LinearOpMode {
 
     private EncoderDrive drive;
@@ -49,3 +49,36 @@ Steps to create a Tele-Op (Many of these steps are the same for autonomous):
 7. Below the `initialize()` method, create a `doLoop()` method. This method is responsible for all processes carried out during Tele-Op, which is continuously called in the `while` loop. It should contain all controls for the robot, such as driving and toggles.  
 
 Sample Tele-Op:
+
+        @TeleOp(name = "Sample TeleOp", group = OpModeGroups.TESTING)  // Registers the OpMode
+        public class SampleTeleOp extends LinearOpMode {
+
+            // Fields
+            private EncoderDrive drive;
+            private ToggleableGamePad gamePad1;
+
+            @Override
+            public void runOpMode() throws InterruptedException {
+                initialize();
+                waitForStart();
+
+                while (opModeIsActive()) {      // Runs continuously as long as the opMode is active
+                    doLoop();  // Calls the method below that carries out all TeleOp controls
+                    idle();
+                }
+            }
+
+            public void initialize() {
+                drive = new EncoderDrive(hardwareMap, this, new RobotParameters.Builder().driveGearRatio(2).encodersEnabled(true).build());
+                gamePad1 = new ToggleableGamePad(this.gamepad1);
+            }
+
+            public void doLoop() {
+
+                drive.moveFreely(gamepad1.left_stick_y, gamepad1.right_stick_y);   // Joystick y-values control driving
+                
+                // Add any toggle buttons or other controls here
+
+            }
+
+        }
