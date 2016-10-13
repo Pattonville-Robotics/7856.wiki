@@ -14,7 +14,8 @@ The following steps outline how to write a robot class:
 3. Create a constructor that takes in a single parameter: `HardwareMap hardwareMap`. Inside the constructor, define what your field should link to on the hardware map. This can be done with `myFieldName = hardwareMap.dcMotor.get("nameOfDevice")` where `nameOfDevice` is the name of the servo or motor in the config file.  
 4. Create each method that you need your mechanism to do. These can vary depending on what mechanism the class is for. For example, if you were to create a method `runMotor()`, then inside the method, you could write `myMotorFieldName.setPower(0.7)`.  
 
-Code Example:  
+Code Example: 
+ 
     public class Conveyor {
         
         private DcMotor conveyor;
