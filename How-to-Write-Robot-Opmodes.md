@@ -1,5 +1,7 @@
 # Autonomous
-For this year's game, all autonomous are named with the form TeamcolorStartingpositionProcesses. So when we are on red team, starting near the corner vortex, and have a process of going to the center (C), then going to the beacons (B), and finally parking on the corner vortex (V), we will have an Autonomous with the name of RedVortexCBV.
+For this year's game, all autonomous are named with the form MainAutonomousEndpositionTeamcolor. So when we are on red team and would want to end our position on the center vortex we select MainAutonomousCenterRed. If we wanted to end on the corner vortex then we would select MainAutonomousCornerRed.
+
+Also during autonomous we have an automethods class that stores all of our autonomous methods that we will be using during autonomous.
 
 Steps to create an autonomous:  
 1. Your class must extend LinearOpMode  
@@ -13,20 +15,20 @@ Steps to create an autonomous:
 Sample Autonomous: 
 
     @Autonomous(name = "Sample Autonomous", group = OpModeGroups.TESTING)  
-    public class RedVortexCBV extends LinearOpMode {
+    public class MainAutonomousCenterRed extends LinearOpMode {
 
         private EncoderDrive drive;
 
         @Override
         public void runOpMode() throws InterruptedException {
             initialize();
-            waitForStart();
+        waitForStart();
 
-            drive.moveFreely(0.7, 0.7);
-            drive.moveInches(Direction.FORWARD, 5, 0.7);
-            drive.sleep(5000);
+        autoMethods.runAutonomousProcess();
 
-            telemetry.addData("TeleOp", "Finished Autonomous");
+        while(opModeIsActive()) {
+            telemetry.update();
+            idle();
         }
 
         public void initialize() {
